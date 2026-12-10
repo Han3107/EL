@@ -671,6 +671,7 @@
       <div class="stats-bar">
         <div class="stat-pill">Đã thuộc: <strong id="masteredCount">0</strong>/33</div>
         <div class="stat-pill">Chuỗi đúng: <strong id="streakCount">0</strong></div>
+        <select id="voiceSelect" title="Chọn giọng phát âm tiếng Anh" style="max-width:220px;"></select>
         <button class="btn" id="resetProgressBtn" title="Đặt lại toàn bộ tiến độ">Đặt lại</button>
       </div>
       <div class="progress-wrap" aria-label="Tiến độ ghi nhớ">
@@ -680,7 +681,7 @@
 
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="flashcards">1. Flashcards (Học nghĩa)</button>
-      <button class="tab-btn" data-tab="builder">2. Ghép Cụm Từ (Word Tiles)</button>
+      <button class="tab-btn" data-tab="builder">2. Ghép Cụm Từ</button>
       <button class="tab-btn" data-tab="matching">3. Ghép Cặp Nhanh</button>
       <button class="tab-btn" data-tab="quiz">4. Trắc Nghiệm &amp; Điền Từ</button>
       <button class="tab-btn" data-tab="glossary">5. Bảng Tra Cứu (33 mục)</button>
@@ -758,22 +759,47 @@
       </div>
     </section>
 
-    <!-- TAB 2: PHRASE BUILDER -->
+    <!-- TAB 2: PHRASE BUILDER & COLLOCATION PAIRING -->
     <section class="panel" id="panel-builder">
       <div class="card">
         <div class="toolbar">
           <div class="filter-group">
-            <strong>Luyện ghép cụm từ đúng trật tự</strong>
+            <label for="builderMode"><strong>Kiểu ghép:</strong></label>
+            <select id="builderMode">
+              <option value="pair" selected>Chọn từ ghép cụm (4 đáp án)</option>
+              <option value="tiles">Xếp mảnh từ theo nghĩa Việt</option>
+            </select>
             <span class="stat-pill">Câu <strong id="builderProgress">1/1</strong></span>
+            <span class="stat-pill" id="pairScorePill">Đúng: <strong id="pairScore">0/0</strong></span>
           </div>
-          <div class="filter-group">
+          <div class="filter-group" id="pairToolbarExtras">
+            <button class="btn" id="pairHintBtn">Hiện gợi ý nghĩa Việt</button>
+            <button class="btn" id="pairShuffleBtn">Trộn câu hỏi</button>
+          </div>
+          <div class="filter-group" id="tileToolbarExtras" style="display:none;">
             <label><input type="checkbox" id="builderDistractors" checked /> Thêm từ gây nhiễu</label>
             <button class="btn" id="builderHintBtn">Gợi ý chữ đầu</button>
             <button class="btn" id="builderResetBtn">Xếp lại</button>
           </div>
         </div>
 
-        <div class="builder-box">
+        <div class="builder-box" id="pairModeBox">
+          <div class="prompt-card">
+            <div class="prompt-label">Chọn 1 từ / cụm bên dưới để ghép thành cụm đúng</div>
+            <div class="prompt-meaning" id="pairPrompt">-</div>
+            <div class="prompt-hint" id="pairHint"></div>
+          </div>
+
+          <div class="quiz-options" id="pairOptions"></div>
+          <div class="feedback-banner" id="pairFeedback"></div>
+
+          <div class="toolbar" style="margin-bottom:0;">
+            <button class="btn" id="pairSpeakBtn">🔊 Nghe phát âm cụm</button>
+            <button class="btn btn-success" id="pairNextBtn">Cụm tiếp theo →</button>
+          </div>
+        </div>
+
+        <div class="builder-box" id="tileModeBox" style="display:none;">
           <div class="prompt-card">
             <div class="prompt-label">Nghĩa tiếng Việt / Ngữ cảnh cần ghép</div>
             <div class="prompt-meaning" id="builderPrompt">-</div>
@@ -916,6 +942,7 @@
         category: "cue",
         parts: ["Can", "you", "cover", "it?"],
         distractors: ["tell", "report", "him"],
+        pair: { prompt: "Can you ____ it? (đưa tin -> News reporters)", answer: "cover", wrong: ["tell", "carry", "write"] },
         cloze: { template: "Can you ____ it? (đưa tin -> News reporters)", answer: "cover" }
       },
       {
@@ -928,17 +955,19 @@
         category: "cue",
         parts: ["service", "technician"],
         distractors: ["reporter", "customer", "engineer"],
+        pair: { prompt: "internet → ____", answer: "service technician", wrong: ["news reporter", "sales clerk", "tour guide"] },
         cloze: { template: "internet → service ____", answer: "technician" }
       },
       {
         id: 3,
         en: "claim = lost",
-        speak: "claim lost",
+        speak: "claim, lost",
         vi: "Yêu cầu bồi thường / khai báo đồ thất lạc (claim = lost)",
         note: "Trong bài nghe/đọc về hành lý hoặc bảo hiểm, 'claim' hay đi cùng 'lost' (mất/thất lạc).",
         category: "cue",
         parts: ["claim", "=", "lost"],
         distractors: ["found", "broken", "cheap"],
+        pair: { prompt: "claim = ____", answer: "lost", wrong: ["found", "broken", "cheap"] },
         cloze: { template: "claim = ____ (mất / thất lạc)", answer: "lost" }
       },
       {
@@ -950,6 +979,7 @@
         category: "collocation",
         parts: ["exceed", "expectations"],
         distractors: ["reach", "raise", "pass"],
+        pair: { prompt: "exceed ____", answer: "expectations", wrong: ["promises", "decisions", "contracts"] },
         cloze: { template: "____ expectations (vượt kỳ vọng)", answer: "exceed" }
       },
       {
@@ -961,6 +991,7 @@
         category: "collocation",
         parts: ["minor", "errors"],
         distractors: ["small", "tiny", "weak"],
+        pair: { prompt: "minor ____", answer: "errors", wrong: ["wages", "prizes", "guests"] },
         cloze: { template: "____ errors (lỗi nhỏ)", answer: "minor" }
       },
       {
@@ -972,6 +1003,7 @@
         category: "collocation",
         parts: ["say", "with", "certainty"],
         distractors: ["by", "for", "sure"],
+        pair: { prompt: "say with ____", answer: "certainty", wrong: ["reality", "permission", "history"] },
         cloze: { template: "say with ____ (nói chắc chắn)", answer: "certainty" }
       },
       {
@@ -982,6 +1014,7 @@
         note: "Từ đơn hay dùng đánh giá nhân viên/sản phẩm (đồng nghĩa: excellent, exceptional).",
         category: "vocab",
         parts: null,
+        pair: null,
         cloze: { template: "____ (xuất sắc, nổi bật)", answer: "outstanding" }
       },
       {
@@ -993,6 +1026,7 @@
         category: "collocation",
         parts: ["take", "photographs", "/", "take", "pictures"],
         distractors: ["make", "do", "catch"],
+        pair: { prompt: "____ photographs / pictures", answer: "take", wrong: ["make", "do", "catch"] },
         cloze: { template: "____ photographs / pictures (chụp ảnh)", answer: "take" }
       },
       {
@@ -1003,6 +1037,7 @@
         note: "Trạng từ tần suất (≈ sometimes / from time to time).",
         category: "vocab",
         parts: null,
+        pair: null,
         cloze: { template: "____ (thỉnh thoảng)", answer: "occasionally" }
       },
       {
@@ -1014,6 +1049,7 @@
         category: "collocation",
         parts: ["equip", "oneself", "with", "sth"],
         distractors: ["for", "by", "on"],
+        pair: { prompt: "equip oneself ____ sth", answer: "with", wrong: ["for", "from", "about"] },
         cloze: { template: "equip oneself ____ sth (tự trang bị thứ gì)", answer: "with" }
       },
       {
@@ -1025,6 +1061,7 @@
         category: "collocation",
         parts: ["widely", "available"],
         distractors: ["broadly", "largely", "open"],
+        pair: { prompt: "widely ____", answer: "available", wrong: ["similar", "crowded", "careful"] },
         cloze: { template: "____ available (có bán rộng rãi)", answer: "widely" }
       },
       {
@@ -1036,17 +1073,19 @@
         category: "collocation",
         parts: ["extended", "warranty"],
         distractors: ["longer", "expanded", "guarantee"],
+        pair: { prompt: "extended ____", answer: "warranty", wrong: ["receipt", "discount", "schedule"] },
         cloze: { template: "____ warranty (bảo hành mở rộng)", answer: "extended" }
       },
       {
         id: 13,
         en: "before / after + V-ing",
-        speak: "before or after plus verb i-n-g",
+        speak: "before or after plus verb ing",
         vi: "Trước / sau khi làm gì (khi hai vế cùng chủ ngữ)",
         note: "Quy tắc rút gọn mệnh đề trạng ngữ: khi 2 vế cùng chủ ngữ, dùng before/after + V-ing.",
         category: "grammar",
         parts: ["before / after", "+", "V-ing"],
         distractors: ["to V", "V-ed", "S + V"],
+        pair: { prompt: "before / after + ____ (cùng chủ ngữ)", answer: "V-ing", wrong: ["to V", "V-ed", "S + V"] },
         cloze: { template: "before / after + ____ (khi hai vế cùng chủ ngữ)", answer: "V-ing" }
       },
       {
@@ -1058,6 +1097,7 @@
         category: "collocation",
         parts: ["raise", "money"],
         distractors: ["rise", "grow", "lift"],
+        pair: { prompt: "raise ____", answer: "money", wrong: ["advice", "effort", "damage"] },
         cloze: { template: "____ money (huy động tiền)", answer: "raise" }
       },
       {
@@ -1069,6 +1109,7 @@
         category: "collocation",
         parts: ["coordination", "between", "departments"],
         distractors: ["among", "with", "offices"],
+        pair: { prompt: "coordination ____ departments", answer: "between", wrong: ["beside", "under", "during"] },
         cloze: { template: "coordination ____ departments (sự phối hợp giữa các phòng ban)", answer: "between" }
       },
       {
@@ -1080,6 +1121,7 @@
         category: "collocation",
         parts: ["stop", "the", "spread", "of"],
         distractors: ["from", "in", "expand"],
+        pair: { prompt: "stop the ____ of", answer: "spread", wrong: ["speech", "space", "speed"] },
         cloze: { template: "stop the ____ of (ngăn chặn sự lây lan của)", answer: "spread" }
       },
       {
@@ -1091,6 +1133,7 @@
         category: "collocation",
         parts: ["reach", "an", "agreement"],
         distractors: ["get", "touch", "arrive"],
+        pair: { prompt: "reach an ____", answer: "agreement", wrong: ["equipment", "allowance", "entrance"] },
         cloze: { template: "____ an agreement (đạt được thỏa thuận)", answer: "reach" }
       },
       {
@@ -1102,6 +1145,7 @@
         category: "collocation",
         parts: ["postpone", "the", "opening"],
         distractors: ["cancel", "start", "close"],
+        pair: { prompt: "postpone the ____", answer: "opening", wrong: ["delivery", "salary", "refund"] },
         cloze: { template: "____ the opening (hoãn khai trương)", answer: "postpone" }
       },
       {
@@ -1113,6 +1157,7 @@
         category: "collocation",
         parts: ["manage", "natural", "resources"],
         distractors: ["nature", "sources", "control"],
+        pair: { prompt: "manage ____ resources", answer: "natural", wrong: ["national", "nervous", "nuclear"] },
         cloze: { template: "manage ____ resources (quản lý tài nguyên thiên nhiên)", answer: "natural" }
       },
       {
@@ -1124,6 +1169,7 @@
         category: "collocation",
         parts: ["fit", "perfectly"],
         distractors: ["suit", "complete", "exact"],
+        pair: { prompt: "fit ____", answer: "perfectly", wrong: ["recently", "suddenly", "heavily"] },
         cloze: { template: "fit ____ (hoàn toàn phù hợp)", answer: "perfectly" }
       },
       {
@@ -1135,6 +1181,7 @@
         category: "collocation",
         parts: ["reduce", "shipping", "times"],
         distractors: ["shorten", "delivery", "cut"],
+        pair: { prompt: "reduce ____ times", answer: "shipping", wrong: ["shopping", "resting", "waiting"] },
         cloze: { template: "____ shipping times (rút ngắn thời gian vận chuyển)", answer: "reduce" }
       },
       {
@@ -1146,17 +1193,19 @@
         category: "collocation",
         parts: ["be", "influenced", "by", "something"],
         distractors: ["with", "from", "of"],
+        pair: { prompt: "be influenced ____ something", answer: "by", wrong: ["with", "to", "for"] },
         cloze: { template: "be influenced ____ something (bị ảnh hưởng bởi cái gì)", answer: "by" }
       },
       {
         id: 23,
         en: "Orchestra → perform",
-        speak: "orchestra perform",
+        speak: "orchestra, perform",
         vi: "Dàn nhạc (Orchestra) → biểu diễn (perform)",
         note: "Dấu hiệu từ khóa: thấy 'orchestra' (dàn nhạc giao hưởng) liên tưởng động từ 'perform'.",
         category: "cue",
         parts: ["Orchestra", "→", "perform"],
         distractors: ["play", "act", "operate"],
+        pair: { prompt: "Orchestra (dàn nhạc) → ____", answer: "perform", wrong: ["prevent", "protect", "provide"] },
         cloze: { template: "Orchestra (dàn nhạc) → ____ (biểu diễn)", answer: "perform" }
       },
       {
@@ -1168,6 +1217,7 @@
         category: "collocation",
         parts: ["serve", "as"],
         distractors: ["for", "like", "with"],
+        pair: { prompt: "serve ____", answer: "as", wrong: ["for", "by", "from"] },
         cloze: { template: "serve ____ (đóng vai trò là)", answer: "as" }
       },
       {
@@ -1178,6 +1228,7 @@
         note: "Đồng nghĩa hay gặp: approximately, about, around.",
         category: "vocab",
         parts: null,
+        pair: null,
         cloze: { template: "____ (khoảng chừng, xấp xỉ)", answer: "roughly" }
       },
       {
@@ -1189,6 +1240,7 @@
         category: "collocation",
         parts: ["great", "dedication"],
         distractors: ["big", "strong", "effort"],
+        pair: { prompt: "great ____", answer: "dedication", wrong: ["decoration", "destination", "department"] },
         cloze: { template: "great ____ (cống hiến lớn)", answer: "dedication" }
       },
       {
@@ -1200,6 +1252,7 @@
         category: "collocation",
         parts: ["spectacular", "views"],
         distractors: ["sights", "looks", "amazing"],
+        pair: { prompt: "spectacular ____", answer: "views", wrong: ["terms", "prices", "goals"] },
         cloze: { template: "____ views (tầm nhìn ngoạn mục)", answer: "spectacular" }
       },
       {
@@ -1211,6 +1264,7 @@
         category: "collocation",
         parts: ["learn", "our", "routines"],
         distractors: ["study", "steps", "rules"],
+        pair: { prompt: "learn our ____", answer: "routines", wrong: ["repairs", "receipts", "rewards"] },
         cloze: { template: "learn our ____ (nắm được quy trình làm việc của chúng ta)", answer: "routines" }
       },
       {
@@ -1222,6 +1276,7 @@
         category: "collocation",
         parts: ["potential", "customers"],
         distractors: ["possible", "future", "buyers"],
+        pair: { prompt: "potential ____", answer: "customers", wrong: ["locations", "schedules", "holidays"] },
         cloze: { template: "____ customers (khách hàng tiềm năng)", answer: "potential" }
       },
       {
@@ -1233,6 +1288,7 @@
         category: "collocation",
         parts: ["arrive", "promptly"],
         distractors: ["fast", "soon", "quick"],
+        pair: { prompt: "arrive ____", answer: "promptly", wrong: ["barely", "loudly", "widely"] },
         cloze: { template: "arrive ____ (đến đúng giờ)", answer: "promptly" }
       },
       {
@@ -1243,6 +1299,7 @@
         note: "Động từ pour / poured: rót (nước, trà, cà phê...) hoặc đổ (mưa).",
         category: "vocab",
         parts: null,
+        pair: null,
         cloze: { template: "____ (rót)", answer: "poured" }
       },
       {
@@ -1254,6 +1311,7 @@
         category: "collocation",
         parts: ["undergo", "changes"],
         distractors: ["pass", "experience", "make"],
+        pair: { prompt: "undergo ____", answer: "changes", wrong: ["tickets", "offers", "orders"] },
         cloze: { template: "____ changes (trải qua những thay đổi)", answer: "undergo" }
       },
       {
@@ -1265,6 +1323,7 @@
         category: "collocation",
         parts: ["delicate", "fabric"],
         distractors: ["soft", "thin", "cloth"],
+        pair: { prompt: "delicate ____", answer: "fabric", wrong: ["metal", "stone", "plastic"] },
         cloze: { template: "____ fabric (vải mỏng manh, dễ hỏng)", answer: "delicate" }
       }
     ];
@@ -1322,13 +1381,82 @@
       renderGlossary();
     }
 
+    let englishVoices = [];
+    let selectedVoiceURI = "";
+    let speakTimer = null;
+
+    function getEnglishVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      const all = window.speechSynthesis.getVoices();
+      const en = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      en.sort((a, b) => {
+        const score = v => {
+          const lang = v.lang.toLowerCase();
+          const name = v.name.toLowerCase();
+          let s = 0;
+          if (lang === "en-us") s += 100;
+          else if (lang === "en-gb") s += 60;
+          if (name.includes("natural") || name.includes("google") || name.includes("online")) s += 40;
+          if (name.includes("aria") || name.includes("jenny") || name.includes("guy") || name.includes("zira") || name.includes("david")) s += 20;
+          return s;
+        };
+        return score(b) - score(a);
+      });
+      return en;
+    }
+
+    function populateVoices() {
+      const sel = document.getElementById("voiceSelect");
+      if (!sel) return;
+      englishVoices = getEnglishVoices();
+      sel.innerHTML = "";
+      if (englishVoices.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "🔊 Giọng đọc: en-US mặc định";
+        sel.appendChild(opt);
+        return;
+      }
+      englishVoices.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = `🔊 ${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      });
+      if (!selectedVoiceURI || !englishVoices.some(v => v.voiceURI === selectedVoiceURI)) {
+        selectedVoiceURI = englishVoices[0].voiceURI;
+      }
+      sel.value = selectedVoiceURI;
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    document.getElementById("voiceSelect").addEventListener("change", (e) => {
+      selectedVoiceURI = e.target.value;
+      speakText("delicate fabric");
+    });
+
     function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
+      if (!("speechSynthesis" in window) || !text) return;
+      if (englishVoices.length === 0) populateVoices();
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-US";
-      u.rate = 0.92;
-      window.speechSynthesis.speak(u);
+      if (speakTimer) clearTimeout(speakTimer);
+      speakTimer = setTimeout(() => {
+        const u = new SpeechSynthesisUtterance(text);
+        const voice = englishVoices.find(v => v.voiceURI === selectedVoiceURI) || englishVoices[0] || null;
+        if (voice) {
+          u.voice = voice;
+          u.lang = voice.lang;
+        } else {
+          u.lang = "en-US";
+        }
+        u.rate = 0.9;
+        u.pitch = 1;
+        window.speechSynthesis.speak(u);
+      }, 40);
     }
 
     function shuffleArray(arr) {
@@ -1503,11 +1631,105 @@
       }
     });
 
-    // ---------------- TAB 2: PHRASE BUILDER ----------------
+    // ---------------- TAB 2: COLLOCATION PAIRING (4 OPTIONS) & PHRASE BUILDER ----------------
+    let pairPool = shuffleArray(ITEMS.filter(x => x.pair));
+    let pIdx = 0;
+    let pCorrect = 0;
+    let pTotal = 0;
+    let pAnswered = false;
+
     const builderPool = shuffleArray(ITEMS.filter(x => Array.isArray(x.parts) && x.parts.length >= 2));
     let bIdx = 0;
     let bTiles = []; // { uid, text, used }
     let bSelected = []; // array of uid
+
+    function switchBuilderMode() {
+      const mode = document.getElementById("builderMode").value;
+      const isPair = mode === "pair";
+      document.getElementById("pairModeBox").style.display = isPair ? "block" : "none";
+      document.getElementById("tileModeBox").style.display = isPair ? "none" : "block";
+      document.getElementById("pairToolbarExtras").style.display = isPair ? "flex" : "none";
+      document.getElementById("tileToolbarExtras").style.display = isPair ? "none" : "flex";
+      document.getElementById("pairScorePill").style.display = isPair ? "flex" : "none";
+      if (isPair) {
+        renderPairRound();
+      } else {
+        setupBuilderRound();
+      }
+    }
+
+    function renderPairRound() {
+      pAnswered = false;
+      const item = pairPool[pIdx];
+      document.getElementById("builderProgress").textContent = `${pIdx + 1}/${pairPool.length}`;
+      document.getElementById("pairPrompt").textContent = item.pair.prompt;
+      document.getElementById("pairHint").textContent = `Nhóm: ${CATEGORY_LABELS[item.category].text}`;
+
+      const fb = document.getElementById("pairFeedback");
+      fb.className = "feedback-banner";
+      fb.innerHTML = "";
+
+      const optWrap = document.getElementById("pairOptions");
+      optWrap.innerHTML = "";
+
+      const choices = shuffleArray([item.pair.answer, ...item.pair.wrong]);
+      choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.textContent = choice;
+        btn.addEventListener("click", () => handlePairChoice(btn, choice === item.pair.answer, item));
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function handlePairChoice(clickedBtn, isCorrect, item) {
+      if (pAnswered) return;
+      pAnswered = true;
+      pTotal++;
+
+      document.querySelectorAll("#pairOptions .quiz-opt").forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === item.pair.answer) btn.classList.add("correct");
+      });
+
+      const fb = document.getElementById("pairFeedback");
+      if (isCorrect) {
+        pCorrect++;
+        bumpStreak(true);
+        fb.className = "feedback-banner ok";
+        fb.innerHTML = `Chính xác! <strong>${item.en}</strong> — ${item.vi}<br><span style="font-weight:500;font-size:0.9rem;">${item.note}</span>`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        bumpStreak(false);
+        fb.className = "feedback-banner err";
+        fb.innerHTML = `Chưa đúng. Đáp án đúng: <strong>${item.en}</strong> — ${item.vi}<br><span style="font-weight:500;font-size:0.9rem;">${item.note}</span>`;
+      }
+
+      document.getElementById("pairScore").textContent = `${pCorrect}/${pTotal}`;
+      speakText(item.speak);
+    }
+
+    document.getElementById("pairHintBtn").addEventListener("click", () => {
+      const item = pairPool[pIdx];
+      document.getElementById("pairHint").textContent = `Gợi ý nghĩa: ${item.vi}`;
+    });
+
+    document.getElementById("pairShuffleBtn").addEventListener("click", () => {
+      pairPool = shuffleArray(pairPool);
+      pIdx = 0;
+      renderPairRound();
+    });
+
+    document.getElementById("pairSpeakBtn").addEventListener("click", () => {
+      speakText(pairPool[pIdx].speak);
+    });
+
+    document.getElementById("pairNextBtn").addEventListener("click", () => {
+      pIdx = (pIdx + 1) % pairPool.length;
+      renderPairRound();
+    });
+
+    document.getElementById("builderMode").addEventListener("change", switchBuilderMode);
 
     function setupBuilderRound() {
       const item = builderPool[bIdx];
@@ -1936,7 +2158,7 @@
     // ---------------- INIT ----------------
     updateHeaderStats();
     renderFlashcard();
-    setupBuilderRound();
+    switchBuilderMode();
     startMatchingRound();
     renderQuiz();
     renderGlossary();
