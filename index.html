@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Từ Vựng & Ghép Cụm Tiếng Anh (33 Cụm Trọng Tâm)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f9;
+      --border: #dfe4ee;
+      --text: #1b2434;
+      --text-muted: #5d6a82;
+      --primary: #2563eb;
+      --primary-soft: #e8f0fe;
+      --primary-hover: #1d4ed8;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --accent: #7c3aed;
+      --accent-soft: #ede9fe;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header.topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill strong {
+      color: var(--primary);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      transition: width 0.3s ease;
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input[type="text"] {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      border-color: #fcd34d;
+      color: var(--warning);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-collocation { background: var(--primary-soft); color: var(--primary); }
+    .badge-vocab { background: var(--accent-soft); color: var(--accent); }
+    .badge-cue { background: var(--warning-soft); color: var(--warning); }
+    .badge-grammar { background: var(--success-soft); color: var(--success); }
+
+    /* Flashcards */
+    .flashcard-stage {
+      perspective: 1200px;
+      max-width: 660px;
+      margin: 12px auto 18px;
+    }
+
+    .flashcard {
+      position: relative;
+      min-height: 290px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.48s cubic-bezier(0.2, 0.85, 0.35, 1);
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+      border-color: #bfdbfe;
+    }
+
+    .fc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fc-main {
+      text-align: center;
+      margin: auto 0;
+      padding: 12px 0;
+    }
+
+    .fc-term {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .fc-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .fc-meaning {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .fc-note {
+      font-size: 0.95rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .fc-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .fc-controls {
+      max-width: 660px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Matching Pairs */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-col h3 {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .match-item {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .match-item:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .match-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .match-item.matched {
+      border-color: #86efac;
+      background: var(--success-soft);
+      color: var(--success);
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .match-item.wrong {
+      border-color: #fca5a5;
+      background: var(--danger-soft);
+      color: var(--danger);
+      animation: shake 0.28s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Phrase Builder */
+    .builder-box {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .prompt-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .prompt-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .prompt-meaning {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .prompt-hint {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .answer-tray {
+      min-height: 64px;
+      border: 2px dashed #93c5fd;
+      background: #f8fbff;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .answer-tray.empty::before {
+      content: "Nhấn vào các mảnh từ bên dưới để ghép thành cụm đúng...";
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .tile-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .word-tile {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .word-tile:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    .word-tile.in-tray {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .word-tile:disabled {
+      opacity: 0.35;
+      cursor: default;
+      transform: none;
+    }
+
+    .feedback-banner {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .feedback-banner.ok {
+      display: block;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-banner.err {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt.correct {
+      border-color: #22c55e;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .quiz-opt.wrong {
+      border-color: #ef4444;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .cloze-input-row {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .cloze-input-row input {
+      flex: 1;
+      min-width: 220px;
+      font-size: 1rem;
+      padding: 10px 14px;
+    }
+
+    /* Table / Glossary */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .blur-cell {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.15s ease;
+      cursor: pointer;
+    }
+
+    .blur-cell:hover, .blur-cell.revealed {
+      filter: none;
+    }
+
+    .speak-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 720px) {
+      .match-grid, .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .fc-term {
+        font-size: 1.4rem;
+      }
+      .fc-meaning {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Học Từ Vựng &amp; Ghép Cụm Tiếng Anh</h1>
+        <p>33 từ / cụm từ &amp; liên tưởng ngữ cảnh — Học nghĩa, phát âm và luyện ghép cụm chuẩn</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">Đã thuộc: <strong id="masteredCount">0</strong>/33</div>
+        <div class="stat-pill">Chuỗi đúng: <strong id="streakCount">0</strong></div>
+        <button class="btn" id="resetProgressBtn" title="Đặt lại toàn bộ tiến độ">Đặt lại</button>
+      </div>
+      <div class="progress-wrap" aria-label="Tiến độ ghi nhớ">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="flashcards">1. Flashcards (Học nghĩa)</button>
+      <button class="tab-btn" data-tab="builder">2. Ghép Cụm Từ (Word Tiles)</button>
+      <button class="tab-btn" data-tab="matching">3. Ghép Cặp Nhanh</button>
+      <button class="tab-btn" data-tab="quiz">4. Trắc Nghiệm &amp; Điền Từ</button>
+      <button class="tab-btn" data-tab="glossary">5. Bảng Tra Cứu (33 mục)</button>
+    </nav>
+
+    <!-- TAB 1: FLASHCARDS -->
+    <section class="panel active" id="panel-flashcards">
+      <div class="card">
+        <div class="toolbar">
+          <div class="filter-group">
+            <label for="fcCategory">Nhóm:</label>
+            <select id="fcCategory">
+              <option value="all">Tất cả (33)</option>
+              <option value="collocation">Cụm từ / Collocation</option>
+              <option value="vocab">Từ đơn / Nghĩa</option>
+              <option value="cue">Liên tưởng / TOEIC Cue</option>
+              <option value="grammar">Ngữ pháp</option>
+            </select>
+            <select id="fcStatus">
+              <option value="all">Mọi trạng thái</option>
+              <option value="unmastered">Chưa thuộc</option>
+              <option value="mastered">Đã thuộc</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <button class="btn" id="fcShuffleBtn">Trộn thẻ</button>
+            <button class="btn" id="fcDirectionBtn">Mặt trước: Anh → Việt</button>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcard" tabindex="0" aria-label="Thẻ học từ, nhấn để lật">
+            <div class="fc-face fc-front">
+              <div class="fc-top">
+                <span class="badge" id="fcBadgeFront">Cụm từ</span>
+                <button class="speak-btn" id="fcSpeakFront" type="button" title="Nghe phát âm">🔊 Nghe</button>
+              </div>
+              <div class="fc-main">
+                <div class="fc-term" id="fcFrontTerm">-</div>
+                <div class="fc-sub" id="fcFrontSub">Nhấn thẻ hoặc phím Space để lật</div>
+              </div>
+              <div class="fc-bottom">
+                <span id="fcIndexText">1 / 33</span>
+                <span id="fcStatusText">Chưa thuộc</span>
+              </div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-top">
+                <span class="badge" id="fcBadgeBack">Nghĩa</span>
+                <button class="speak-btn" id="fcSpeakBack" type="button" title="Nghe phát âm">🔊 Nghe lại</button>
+              </div>
+              <div class="fc-main">
+                <div class="fc-meaning" id="fcBackMeaning">-</div>
+                <div class="fc-note" id="fcBackNote">-</div>
+              </div>
+              <div class="fc-bottom">
+                <span>Phím mũi tên ← / → để chuyển thẻ</span>
+                <span id="fcBackKey"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <div class="filter-group">
+            <button class="btn" id="fcPrevBtn">← Trước</button>
+            <button class="btn" id="fcFlipBtn">Lật thẻ (Space)</button>
+            <button class="btn" id="fcNextBtn">Sau →</button>
+          </div>
+          <div class="filter-group">
+            <button class="btn btn-warning" id="fcNeedReviewBtn">Cần ôn lại</button>
+            <button class="btn btn-success" id="fcMasteredBtn">✓ Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PHRASE BUILDER -->
+    <section class="panel" id="panel-builder">
+      <div class="card">
+        <div class="toolbar">
+          <div class="filter-group">
+            <strong>Luyện ghép cụm từ đúng trật tự</strong>
+            <span class="stat-pill">Câu <strong id="builderProgress">1/1</strong></span>
+          </div>
+          <div class="filter-group">
+            <label><input type="checkbox" id="builderDistractors" checked /> Thêm từ gây nhiễu</label>
+            <button class="btn" id="builderHintBtn">Gợi ý chữ đầu</button>
+            <button class="btn" id="builderResetBtn">Xếp lại</button>
+          </div>
+        </div>
+
+        <div class="builder-box">
+          <div class="prompt-card">
+            <div class="prompt-label">Nghĩa tiếng Việt / Ngữ cảnh cần ghép</div>
+            <div class="prompt-meaning" id="builderPrompt">-</div>
+            <div class="prompt-hint" id="builderHint"></div>
+          </div>
+
+          <div class="answer-tray empty" id="builderTray"></div>
+          <div class="tile-bank" id="builderBank"></div>
+          <div class="feedback-banner" id="builderFeedback"></div>
+
+          <div class="toolbar" style="margin-bottom:0;">
+            <div class="filter-group">
+              <button class="btn btn-primary" id="builderCheckBtn">Kiểm tra</button>
+              <button class="btn" id="builderSpeakBtn">🔊 Nghe cụm chuẩn</button>
+            </div>
+            <button class="btn btn-success" id="builderNextBtn">Cụm tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MATCHING PAIRS -->
+    <section class="panel" id="panel-matching">
+      <div class="card">
+        <div class="toolbar">
+          <div class="filter-group">
+            <strong>Ghép cặp Anh ↔ Việt / Gợi ý</strong>
+            <select id="matchSize">
+              <option value="6">6 cặp / lượt</option>
+              <option value="8" selected>8 cặp / lượt</option>
+              <option value="11">11 cặp / lượt</option>
+            </select>
+            <span class="stat-pill">Còn lại: <strong id="matchRemaining">8</strong></span>
+            <span class="stat-pill">Lỗi lượt này: <strong id="matchMistakes">0</strong></span>
+          </div>
+          <button class="btn btn-primary" id="matchNewRoundBtn">Vòng mới</button>
+        </div>
+
+        <div class="feedback-banner" id="matchFeedback"></div>
+
+        <div class="match-grid">
+          <div class="match-col">
+            <h3>Tiếng Anh / Từ khóa</h3>
+            <div id="matchLeftCol" class="match-col"></div>
+          </div>
+          <div class="match-col">
+            <h3>Nghĩa tiếng Việt / Liên tưởng</h3>
+            <div id="matchRightCol" class="match-col"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUIZ & CLOZE -->
+    <section class="panel" id="panel-quiz">
+      <div class="card">
+        <div class="toolbar">
+          <div class="filter-group">
+            <label for="quizMode">Kiểu luyện:</label>
+            <select id="quizMode">
+              <option value="mcq-vi">Chọn nghĩa Việt đúng (4 đáp án)</option>
+              <option value="mcq-en">Chọn cụm Anh đúng (4 đáp án)</option>
+              <option value="cloze">Điền từ còn thiếu trong cụm (Gõ phím)</option>
+            </select>
+            <span class="stat-pill">Đúng: <strong id="quizScore">0/0</strong></span>
+          </div>
+          <button class="btn btn-primary" id="quizNextBtn">Câu tiếp theo →</button>
+        </div>
+
+        <div class="builder-box">
+          <div class="prompt-card">
+            <div class="prompt-label" id="quizLabel">Câu hỏi</div>
+            <div class="prompt-meaning" id="quizQuestion">-</div>
+            <div class="prompt-hint" id="quizSubHint"></div>
+          </div>
+
+          <div id="quizMcqArea" class="quiz-options"></div>
+
+          <div id="quizClozeArea" style="display:none;">
+            <div class="cloze-input-row">
+              <input type="text" id="quizClozeInput" placeholder="Nhập từ còn thiếu..." autocomplete="off" />
+              <button class="btn btn-primary" id="quizClozeSubmit">Kiểm tra</button>
+              <button class="btn" id="quizClozeReveal">Xem đáp án</button>
+            </div>
+          </div>
+
+          <div class="feedback-banner" id="quizFeedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GLOSSARY -->
+    <section class="panel" id="panel-glossary">
+      <div class="card">
+        <div class="toolbar">
+          <div class="filter-group">
+            <input type="text" id="glossarySearch" placeholder="Tìm từ tiếng Anh hoặc nghĩa Việt..." style="min-width:260px;" />
+            <select id="glossaryFilter">
+              <option value="all">Tất cả nhóm</option>
+              <option value="collocation">Cụm từ / Collocation</option>
+              <option value="vocab">Từ đơn / Nghĩa</option>
+              <option value="cue">Liên tưởng / TOEIC Cue</option>
+              <option value="grammar">Ngữ pháp</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <button class="btn" id="toggleHideEnBtn">Ẩn cột Tiếng Anh</button>
+            <button class="btn" id="toggleHideViBtn">Ẩn cột Nghĩa Việt</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:44px;">#</th>
+                <th>Tiếng Anh / Cụm từ</th>
+                <th>Nghĩa tiếng Việt / Đáp án</th>
+                <th>Ghi chú &amp; Cách ghép</th>
+                <th style="width:90px;">Loại</th>
+                <th style="width:110px;">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="glossaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: 1,
+        en: "Can you cover it?",
+        speak: "Can you cover it?",
+        vi: "Có thể đưa tin về sự việc đó không?",
+        note: "Liên tưởng nghề nghiệp: News reporters (phóng viên thời sự).",
+        cueAnswer: "News reporters",
+        category: "cue",
+        parts: ["Can", "you", "cover", "it?"],
+        distractors: ["tell", "report", "him"],
+        cloze: { template: "Can you ____ it? (đưa tin -> News reporters)", answer: "cover" }
+      },
+      {
+        id: 2,
+        en: "internet → service technician",
+        speak: "service technician",
+        vi: "Sự cố internet → kỹ thuật viên dịch vụ / sửa chữa mạng",
+        note: "Gặp ngữ cảnh mất mạng / cài đặt internet chọn ngay: service technician.",
+        cueAnswer: "service technician",
+        category: "cue",
+        parts: ["service", "technician"],
+        distractors: ["reporter", "customer", "engineer"],
+        cloze: { template: "internet → service ____", answer: "technician" }
+      },
+      {
+        id: 3,
+        en: "claim = lost",
+        speak: "claim lost",
+        vi: "Yêu cầu bồi thường / khai báo đồ thất lạc (claim = lost)",
+        note: "Trong bài nghe/đọc về hành lý hoặc bảo hiểm, 'claim' hay đi cùng 'lost' (mất/thất lạc).",
+        category: "cue",
+        parts: ["claim", "=", "lost"],
+        distractors: ["found", "broken", "cheap"],
+        cloze: { template: "claim = ____ (mất / thất lạc)", answer: "lost" }
+      },
+      {
+        id: 4,
+        en: "exceed expectations",
+        speak: "exceed expectations",
+        vi: "Vượt kỳ vọng",
+        note: "Collocation quen thuộc: exceed + expectations (vượt quá sự mong đợi).",
+        category: "collocation",
+        parts: ["exceed", "expectations"],
+        distractors: ["reach", "raise", "pass"],
+        cloze: { template: "____ expectations (vượt kỳ vọng)", answer: "exceed" }
+      },
+      {
+        id: 5,
+        en: "minor errors",
+        speak: "minor errors",
+        vi: "Lỗi nhỏ",
+        note: "Tính từ 'minor' (nhỏ, không đáng kể) đi với 'errors' / 'changes'.",
+        category: "collocation",
+        parts: ["minor", "errors"],
+        distractors: ["small", "tiny", "weak"],
+        cloze: { template: "____ errors (lỗi nhỏ)", answer: "minor" }
+      },
+      {
+        id: 6,
+        en: "say with certainty",
+        speak: "say with certainty",
+        vi: "Nói chắc chắn",
+        note: "Cấu trúc: say + with + certainty (nói một cách chắc chắn).",
+        category: "collocation",
+        parts: ["say", "with", "certainty"],
+        distractors: ["by", "for", "sure"],
+        cloze: { template: "say with ____ (nói chắc chắn)", answer: "certainty" }
+      },
+      {
+        id: 7,
+        en: "outstanding",
+        speak: "outstanding",
+        vi: "Xuất sắc, nổi bật",
+        note: "Từ đơn hay dùng đánh giá nhân viên/sản phẩm (đồng nghĩa: excellent, exceptional).",
+        category: "vocab",
+        parts: null,
+        cloze: { template: "____ (xuất sắc, nổi bật)", answer: "outstanding" }
+      },
+      {
+        id: 8,
+        en: "take photographs / take pictures",
+        speak: "take photographs, take pictures",
+        vi: "Chụp ảnh",
+        note: "Động từ đi với 'photographs / pictures' là 'take' (không dùng make/do).",
+        category: "collocation",
+        parts: ["take", "photographs", "/", "take", "pictures"],
+        distractors: ["make", "do", "catch"],
+        cloze: { template: "____ photographs / pictures (chụp ảnh)", answer: "take" }
+      },
+      {
+        id: 9,
+        en: "occasionally",
+        speak: "occasionally",
+        vi: "Thỉnh thoảng",
+        note: "Trạng từ tần suất (≈ sometimes / from time to time).",
+        category: "vocab",
+        parts: null,
+        cloze: { template: "____ (thỉnh thoảng)", answer: "occasionally" }
+      },
+      {
+        id: 10,
+        en: "equip oneself with sth",
+        speak: "equip oneself with something",
+        vi: "Tự trang bị cho mình thứ gì",
+        note: "Cấu trúc ghép cụm: equip + oneself + with + sth.",
+        category: "collocation",
+        parts: ["equip", "oneself", "with", "sth"],
+        distractors: ["for", "by", "on"],
+        cloze: { template: "equip oneself ____ sth (tự trang bị thứ gì)", answer: "with" }
+      },
+      {
+        id: 11,
+        en: "widely available",
+        speak: "widely available",
+        vi: "Có bán rộng rãi",
+        note: "Trạng từ 'widely' (rộng rãi) ghép trước tính từ 'available'.",
+        category: "collocation",
+        parts: ["widely", "available"],
+        distractors: ["broadly", "largely", "open"],
+        cloze: { template: "____ available (có bán rộng rãi)", answer: "widely" }
+      },
+      {
+        id: 12,
+        en: "extended warranty",
+        speak: "extended warranty",
+        vi: "Bảo hành mở rộng",
+        note: "Cụm danh từ mua sắm/điện tử: extended (kéo dài/mở rộng) + warranty (bảo hành).",
+        category: "collocation",
+        parts: ["extended", "warranty"],
+        distractors: ["longer", "expanded", "guarantee"],
+        cloze: { template: "____ warranty (bảo hành mở rộng)", answer: "extended" }
+      },
+      {
+        id: 13,
+        en: "before / after + V-ing",
+        speak: "before or after plus verb i-n-g",
+        vi: "Trước / sau khi làm gì (khi hai vế cùng chủ ngữ)",
+        note: "Quy tắc rút gọn mệnh đề trạng ngữ: khi 2 vế cùng chủ ngữ, dùng before/after + V-ing.",
+        category: "grammar",
+        parts: ["before / after", "+", "V-ing"],
+        distractors: ["to V", "V-ed", "S + V"],
+        cloze: { template: "before / after + ____ (khi hai vế cùng chủ ngữ)", answer: "V-ing" }
+      },
+      {
+        id: 14,
+        en: "raise money",
+        speak: "raise money",
+        vi: "Huy động tiền / gây quỹ",
+        note: "Động từ ghép với 'money' nghĩa gây quỹ là 'raise' (raise money / raise funds).",
+        category: "collocation",
+        parts: ["raise", "money"],
+        distractors: ["rise", "grow", "lift"],
+        cloze: { template: "____ money (huy động tiền)", answer: "raise" }
+      },
+      {
+        id: 15,
+        en: "coordination between departments",
+        speak: "coordination between departments",
+        vi: "Sự phối hợp giữa các phòng ban",
+        note: "Danh từ 'coordination' đi với giới từ 'between' + danh từ số nhiều 'departments'.",
+        category: "collocation",
+        parts: ["coordination", "between", "departments"],
+        distractors: ["among", "with", "offices"],
+        cloze: { template: "coordination ____ departments (sự phối hợp giữa các phòng ban)", answer: "between" }
+      },
+      {
+        id: 16,
+        en: "stop the spread of",
+        speak: "stop the spread of",
+        vi: "Ngăn chặn sự lây lan của",
+        note: "Cụm cố định: stop + the + spread + of (+ disease / virus / rumor).",
+        category: "collocation",
+        parts: ["stop", "the", "spread", "of"],
+        distractors: ["from", "in", "expand"],
+        cloze: { template: "stop the ____ of (ngăn chặn sự lây lan của)", answer: "spread" }
+      },
+      {
+        id: 17,
+        en: "reach an agreement",
+        speak: "reach an agreement",
+        vi: "Đạt được thỏa thuận",
+        note: "Động từ chuẩn đi với 'an agreement' là 'reach' (cũng hay gặp: come to / arrive at).",
+        category: "collocation",
+        parts: ["reach", "an", "agreement"],
+        distractors: ["get", "touch", "arrive"],
+        cloze: { template: "____ an agreement (đạt được thỏa thuận)", answer: "reach" }
+      },
+      {
+        id: 18,
+        en: "postpone the opening",
+        speak: "postpone the opening",
+        vi: "Hoãn khai trương",
+        note: "postpone = delay / put off (trì hoãn); opening = lễ khai trương / mở cửa.",
+        category: "collocation",
+        parts: ["postpone", "the", "opening"],
+        distractors: ["cancel", "start", "close"],
+        cloze: { template: "____ the opening (hoãn khai trương)", answer: "postpone" }
+      },
+      {
+        id: 19,
+        en: "manage natural resources",
+        speak: "manage natural resources",
+        vi: "Quản lý tài nguyên thiên nhiên",
+        note: "Cụm 3 từ: manage + natural + resources.",
+        category: "collocation",
+        parts: ["manage", "natural", "resources"],
+        distractors: ["nature", "sources", "control"],
+        cloze: { template: "manage ____ resources (quản lý tài nguyên thiên nhiên)", answer: "natural" }
+      },
+      {
+        id: 20,
+        en: "fit perfectly",
+        speak: "fit perfectly",
+        vi: "Hoàn toàn phù hợp / vừa vặn hoàn hảo",
+        note: "Động từ 'fit' đi kèm trạng từ 'perfectly'.",
+        category: "collocation",
+        parts: ["fit", "perfectly"],
+        distractors: ["suit", "complete", "exact"],
+        cloze: { template: "fit ____ (hoàn toàn phù hợp)", answer: "perfectly" }
+      },
+      {
+        id: 21,
+        en: "reduce shipping times",
+        speak: "reduce shipping times",
+        vi: "Rút ngắn thời gian vận chuyển",
+        note: "Động từ 'reduce' (giảm/rút ngắn) đi với 'shipping times' (thời gian giao hàng).",
+        category: "collocation",
+        parts: ["reduce", "shipping", "times"],
+        distractors: ["shorten", "delivery", "cut"],
+        cloze: { template: "____ shipping times (rút ngắn thời gian vận chuyển)", answer: "reduce" }
+      },
+      {
+        id: 22,
+        en: "be influenced by something",
+        speak: "be influenced by something",
+        vi: "Bị ảnh hưởng bởi cái gì",
+        note: "Bị động với giới từ 'by': be influenced by sth.",
+        category: "collocation",
+        parts: ["be", "influenced", "by", "something"],
+        distractors: ["with", "from", "of"],
+        cloze: { template: "be influenced ____ something (bị ảnh hưởng bởi cái gì)", answer: "by" }
+      },
+      {
+        id: 23,
+        en: "Orchestra → perform",
+        speak: "orchestra perform",
+        vi: "Dàn nhạc (Orchestra) → biểu diễn (perform)",
+        note: "Dấu hiệu từ khóa: thấy 'orchestra' (dàn nhạc giao hưởng) liên tưởng động từ 'perform'.",
+        category: "cue",
+        parts: ["Orchestra", "→", "perform"],
+        distractors: ["play", "act", "operate"],
+        cloze: { template: "Orchestra (dàn nhạc) → ____ (biểu diễn)", answer: "perform" }
+      },
+      {
+        id: 24,
+        en: "serve as",
+        speak: "serve as",
+        vi: "Đóng vai trò là",
+        note: "Cụm động từ: serve + as + N (đóng vai trò như / giữ chức năng làm...).",
+        category: "collocation",
+        parts: ["serve", "as"],
+        distractors: ["for", "like", "with"],
+        cloze: { template: "serve ____ (đóng vai trò là)", answer: "as" }
+      },
+      {
+        id: 25,
+        en: "roughly",
+        speak: "roughly",
+        vi: "Khoảng chừng, xấp xỉ",
+        note: "Đồng nghĩa hay gặp: approximately, about, around.",
+        category: "vocab",
+        parts: null,
+        cloze: { template: "____ (khoảng chừng, xấp xỉ)", answer: "roughly" }
+      },
+      {
+        id: 26,
+        en: "great dedication",
+        speak: "great dedication",
+        vi: "Sự cống hiến lớn (cống hiến to lớn)",
+        note: "Ghi chú gốc của bạn: 'cống hiến tv'. Tính từ 'great' thường ghép với 'dedication'.",
+        category: "collocation",
+        parts: ["great", "dedication"],
+        distractors: ["big", "strong", "effort"],
+        cloze: { template: "great ____ (cống hiến lớn)", answer: "dedication" }
+      },
+      {
+        id: 27,
+        en: "spectacular views",
+        speak: "spectacular views",
+        vi: "Tầm nhìn ngoạn mục / cảnh đẹp ngoạn mục",
+        note: "Cụm hay gặp trong chủ đề du lịch/khách sạn/bất động sản: spectacular + views.",
+        category: "collocation",
+        parts: ["spectacular", "views"],
+        distractors: ["sights", "looks", "amazing"],
+        cloze: { template: "____ views (tầm nhìn ngoạn mục)", answer: "spectacular" }
+      },
+      {
+        id: 28,
+        en: "learn our routines",
+        speak: "learn our routines",
+        vi: "Nắm được quy trình làm việc của chúng ta",
+        note: "learn + routines (học/nắm bắt thói quen, quy trình hằng ngày).",
+        category: "collocation",
+        parts: ["learn", "our", "routines"],
+        distractors: ["study", "steps", "rules"],
+        cloze: { template: "learn our ____ (nắm được quy trình làm việc của chúng ta)", answer: "routines" }
+      },
+      {
+        id: 29,
+        en: "potential customers",
+        speak: "potential customers",
+        vi: "Khách hàng tiềm năng",
+        note: "Cụm kinh doanh cực phổ biến: potential (tiềm năng) + customers (khách hàng).",
+        category: "collocation",
+        parts: ["potential", "customers"],
+        distractors: ["possible", "future", "buyers"],
+        cloze: { template: "____ customers (khách hàng tiềm năng)", answer: "potential" }
+      },
+      {
+        id: 30,
+        en: "arrive promptly",
+        speak: "arrive promptly",
+        vi: "Đến đúng giờ",
+        note: "promptly = on time / without delay (đúng giờ, ngay lập tức).",
+        category: "collocation",
+        parts: ["arrive", "promptly"],
+        distractors: ["fast", "soon", "quick"],
+        cloze: { template: "arrive ____ (đến đúng giờ)", answer: "promptly" }
+      },
+      {
+        id: 31,
+        en: "poured",
+        speak: "poured",
+        vi: "Rót (quá khứ của pour)",
+        note: "Động từ pour / poured: rót (nước, trà, cà phê...) hoặc đổ (mưa).",
+        category: "vocab",
+        parts: null,
+        cloze: { template: "____ (rót)", answer: "poured" }
+      },
+      {
+        id: 32,
+        en: "undergo changes",
+        speak: "undergo changes",
+        vi: "Trải qua những thay đổi",
+        note: "Động từ 'undergo' (trải qua) hay ghép với 'changes' / 'renovation' / 'inspection'.",
+        category: "collocation",
+        parts: ["undergo", "changes"],
+        distractors: ["pass", "experience", "make"],
+        cloze: { template: "____ changes (trải qua những thay đổi)", answer: "undergo" }
+      },
+      {
+        id: 33,
+        en: "delicate fabric",
+        speak: "delicate fabric",
+        vi: "Vải mỏng manh, dễ hỏng",
+        note: "delicate = mỏng manh, tinh tế, dễ hư hại; fabric = chất liệu vải.",
+        category: "collocation",
+        parts: ["delicate", "fabric"],
+        distractors: ["soft", "thin", "cloth"],
+        cloze: { template: "____ fabric (vải mỏng manh, dễ hỏng)", answer: "delicate" }
+      }
+    ];
+
+    const CATEGORY_LABELS = {
+      collocation: { text: "Ghép cụm", cls: "badge-collocation" },
+      vocab: { text: "Từ vựng", cls: "badge-vocab" },
+      cue: { text: "Liên tưởng", cls: "badge-cue" },
+      grammar: { text: "Ngữ pháp", cls: "badge-grammar" }
+    };
+
+    const STORAGE_KEY = "english_33_phrases_v1";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+            streak: Number(parsed.streak) || 0
+          };
+        }
+      } catch (e) {}
+      return { masteredIds: [], streak: 0 };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function updateHeaderStats() {
+      const masteredCount = state.masteredIds.length;
+      document.getElementById("masteredCount").textContent = masteredCount;
+      document.getElementById("streakCount").textContent = state.streak;
+      document.getElementById("progressFill").style.width = ((masteredCount / ITEMS.length) * 100).toFixed(1) + "%";
+    }
+
+    function bumpStreak(ok) {
+      state.streak = ok ? state.streak + 1 : 0;
+      saveState();
+    }
+
+    function toggleMastered(id, forceVal) {
+      const exists = state.masteredIds.includes(id);
+      const next = typeof forceVal === "boolean" ? forceVal : !exists;
+      if (next && !exists) state.masteredIds.push(id);
+      if (!next && exists) state.masteredIds = state.masteredIds.filter(x => x !== id);
+      saveState();
+      renderFlashcard();
+      renderGlossary();
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ---------------- TABS ----------------
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (confirm("Bạn có chắc muốn đặt lại toàn bộ tiến độ đã thuộc và chuỗi đúng?")) {
+        state = { masteredIds: [], streak: 0 };
+        saveState();
+        renderFlashcard();
+        renderGlossary();
+      }
+    });
+
+    // ---------------- TAB 1: FLASHCARDS ----------------
+    let fcList = [...ITEMS];
+    let fcIdx = 0;
+    let fcDirection = "en-vi"; // or "vi-en"
+
+    const flashcardEl = document.getElementById("flashcard");
+
+    function filterFlashcards() {
+      const cat = document.getElementById("fcCategory").value;
+      const st = document.getElementById("fcStatus").value;
+      fcList = ITEMS.filter(item => {
+        if (cat !== "all" && item.category !== cat) return false;
+        const isMastered = state.masteredIds.includes(item.id);
+        if (st === "mastered" && !isMastered) return false;
+        if (st === "unmastered" && isMastered) return false;
+        return true;
+      });
+      if (fcIdx >= fcList.length) fcIdx = 0;
+      flashcardEl.classList.remove("flipped");
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (fcList.length === 0) {
+        document.getElementById("fcFrontTerm").textContent = "Không có thẻ nào khớp bộ lọc";
+        document.getElementById("fcFrontSub").textContent = "Hãy đổi bộ lọc trạng thái hoặc nhóm ở phía trên.";
+        document.getElementById("fcBackMeaning").textContent = "-";
+        document.getElementById("fcBackNote").textContent = "-";
+        document.getElementById("fcIndexText").textContent = "0 / 0";
+        document.getElementById("fcStatusText").textContent = "";
+        return;
+      }
+
+      const item = fcList[fcIdx];
+      const catInfo = CATEGORY_LABELS[item.category];
+      const isMastered = state.masteredIds.includes(item.id);
+
+      const badgeFront = document.getElementById("fcBadgeFront");
+      const badgeBack = document.getElementById("fcBadgeBack");
+      badgeFront.className = "badge " + catInfo.cls;
+      badgeFront.textContent = catInfo.text;
+      badgeBack.className = "badge " + catInfo.cls;
+      badgeBack.textContent = catInfo.text + (isMastered ? " • Đã thuộc" : "");
+
+      if (fcDirection === "en-vi") {
+        document.getElementById("fcFrontTerm").textContent = item.en;
+        document.getElementById("fcFrontSub").textContent = "Nhấn thẻ hoặc phím Space để xem nghĩa";
+        document.getElementById("fcBackMeaning").textContent = item.vi;
+        document.getElementById("fcBackNote").textContent = item.note;
+        document.getElementById("fcSpeakFront").style.visibility = "visible";
+      } else {
+        document.getElementById("fcFrontTerm").textContent = item.vi;
+        document.getElementById("fcFrontSub").textContent = "Nhớ lại cụm tiếng Anh tương ứng, nhấn để kiểm tra";
+        document.getElementById("fcBackMeaning").textContent = item.en;
+        document.getElementById("fcBackNote").textContent = item.note;
+        document.getElementById("fcSpeakFront").style.visibility = "hidden";
+      }
+
+      document.getElementById("fcIndexText").textContent = `${fcIdx + 1} / ${fcList.length} (Mục #${item.id})`;
+      document.getElementById("fcStatusText").textContent = isMastered ? "✓ Đã thuộc" : "Chưa thuộc";
+      document.getElementById("fcBackKey").textContent = `#${item.id}`;
+    }
+
+    flashcardEl.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      flashcardEl.classList.toggle("flipped");
+    });
+
+    document.getElementById("fcFlipBtn").addEventListener("click", () => {
+      flashcardEl.classList.toggle("flipped");
+    });
+
+    document.getElementById("fcSpeakFront").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (fcList[fcIdx]) speakText(fcList[fcIdx].speak);
+    });
+
+    document.getElementById("fcSpeakBack").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (fcList[fcIdx]) speakText(fcList[fcIdx].speak);
+    });
+
+    document.getElementById("fcPrevBtn").addEventListener("click", () => {
+      if (!fcList.length) return;
+      fcIdx = (fcIdx - 1 + fcList.length) % fcList.length;
+      flashcardEl.classList.remove("flipped");
+      renderFlashcard();
+    });
+
+    document.getElementById("fcNextBtn").addEventListener("click", () => {
+      if (!fcList.length) return;
+      fcIdx = (fcIdx + 1) % fcList.length;
+      flashcardEl.classList.remove("flipped");
+      renderFlashcard();
+    });
+
+    document.getElementById("fcMasteredBtn").addEventListener("click", () => {
+      if (!fcList[fcIdx]) return;
+      toggleMastered(fcList[fcIdx].id, true);
+      if (fcList.length > 1) {
+        fcIdx = (fcIdx + 1) % fcList.length;
+        flashcardEl.classList.remove("flipped");
+        filterFlashcards();
+      }
+    });
+
+    document.getElementById("fcNeedReviewBtn").addEventListener("click", () => {
+      if (!fcList[fcIdx]) return;
+      toggleMastered(fcList[fcIdx].id, false);
+      fcIdx = (fcIdx + 1) % fcList.length;
+      flashcardEl.classList.remove("flipped");
+      renderFlashcard();
+    });
+
+    document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+      fcList = shuffleArray(fcList);
+      fcIdx = 0;
+      flashcardEl.classList.remove("flipped");
+      renderFlashcard();
+    });
+
+    document.getElementById("fcDirectionBtn").addEventListener("click", (e) => {
+      fcDirection = fcDirection === "en-vi" ? "vi-en" : "en-vi";
+      e.target.textContent = fcDirection === "en-vi" ? "Mặt trước: Anh → Việt" : "Mặt trước: Việt → Anh";
+      flashcardEl.classList.remove("flipped");
+      renderFlashcard();
+    });
+
+    document.getElementById("fcCategory").addEventListener("change", filterFlashcards);
+    document.getElementById("fcStatus").addEventListener("change", filterFlashcards);
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("panel-flashcards").classList.contains("active")) return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        flashcardEl.classList.toggle("flipped");
+      } else if (e.code === "ArrowRight") {
+        document.getElementById("fcNextBtn").click();
+      } else if (e.code === "ArrowLeft") {
+        document.getElementById("fcPrevBtn").click();
+      }
+    });
+
+    // ---------------- TAB 2: PHRASE BUILDER ----------------
+    const builderPool = shuffleArray(ITEMS.filter(x => Array.isArray(x.parts) && x.parts.length >= 2));
+    let bIdx = 0;
+    let bTiles = []; // { uid, text, used }
+    let bSelected = []; // array of uid
+
+    function setupBuilderRound() {
+      const item = builderPool[bIdx];
+      document.getElementById("builderProgress").textContent = `${bIdx + 1}/${builderPool.length}`;
+      document.getElementById("builderPrompt").textContent = item.vi;
+      document.getElementById("builderHint").textContent = `Loại: ${CATEGORY_LABELS[item.category].text} • Số mảnh cần ghép: ${item.parts.length}`;
+
+      const useDistractors = document.getElementById("builderDistractors").checked;
+      const rawWords = [...item.parts, ...(useDistractors ? (item.distractors || []) : [])];
+      bTiles = shuffleArray(rawWords).map((text, idx) => ({ uid: idx, text, used: false }));
+      bSelected = [];
+
+      const fb = document.getElementById("builderFeedback");
+      fb.className = "feedback-banner";
+      fb.textContent = "";
+      renderBuilderTiles();
+    }
+
+    function renderBuilderTiles() {
+      const tray = document.getElementById("builderTray");
+      const bank = document.getElementById("builderBank");
+      tray.innerHTML = "";
+      bank.innerHTML = "";
+
+      if (bSelected.length === 0) {
+        tray.classList.add("empty");
+      } else {
+        tray.classList.remove("empty");
+      }
+
+      bSelected.forEach(uid => {
+        const tile = bTiles.find(t => t.uid === uid);
+        const btn = document.createElement("button");
+        btn.className = "word-tile in-tray";
+        btn.textContent = tile.text;
+        btn.title = "Nhấn để bỏ khỏi ô ghép";
+        btn.addEventListener("click", () => {
+          tile.used = false;
+          bSelected = bSelected.filter(id => id !== uid);
+          renderBuilderTiles();
+        });
+        tray.appendChild(btn);
+      });
+
+      bTiles.forEach(tile => {
+        const btn = document.createElement("button");
+        btn.className = "word-tile";
+        btn.textContent = tile.text;
+        btn.disabled = tile.used;
+        btn.addEventListener("click", () => {
+          tile.used = true;
+          bSelected.push(tile.uid);
+          renderBuilderTiles();
+        });
+        bank.appendChild(btn);
+      });
+    }
+
+    document.getElementById("builderCheckBtn").addEventListener("click", () => {
+      const item = builderPool[bIdx];
+      const userParts = bSelected.map(uid => bTiles.find(t => t.uid === uid).text);
+      const fb = document.getElementById("builderFeedback");
+      const ok = userParts.length === item.parts.length && userParts.every((p, i) => p === item.parts[i]);
+
+      if (ok) {
+        fb.className = "feedback-banner ok";
+        fb.textContent = `Chính xác! "${item.en}" — ${item.note}`;
+        bumpStreak(true);
+        speakText(item.speak);
+      } else {
+        fb.className = "feedback-banner err";
+        fb.textContent = `Chưa đúng. Đáp án chuẩn: "${item.parts.join(" ")}"`;
+        bumpStreak(false);
+      }
+    });
+
+    document.getElementById("builderHintBtn").addEventListener("click", () => {
+      const item = builderPool[bIdx];
+      const nextIndex = bSelected.length;
+      if (nextIndex >= item.parts.length) return;
+      const neededWord = item.parts[nextIndex];
+      const candidate = bTiles.find(t => !t.used && t.text === neededWord);
+      if (candidate) {
+        candidate.used = true;
+        bSelected.push(candidate.uid);
+        renderBuilderTiles();
+      }
+    });
+
+    document.getElementById("builderResetBtn").addEventListener("click", () => {
+      bTiles.forEach(t => (t.used = false));
+      bSelected = [];
+      const fb = document.getElementById("builderFeedback");
+      fb.className = "feedback-banner";
+      renderBuilderTiles();
+    });
+
+    document.getElementById("builderSpeakBtn").addEventListener("click", () => {
+      speakText(builderPool[bIdx].speak);
+    });
+
+    document.getElementById("builderNextBtn").addEventListener("click", () => {
+      bIdx = (bIdx + 1) % builderPool.length;
+      setupBuilderRound();
+    });
+
+    document.getElementById("builderDistractors").addEventListener("change", setupBuilderRound);
+
+    // ---------------- TAB 3: MATCHING PAIRS ----------------
+    let mSelectedLeft = null;
+    let mSelectedRight = null;
+    let mMatchedCount = 0;
+    let mTotalPairs = 8;
+    let mMistakes = 0;
+
+    function startMatchingRound() {
+      mTotalPairs = Number(document.getElementById("matchSize").value);
+      const roundItems = shuffleArray(ITEMS).slice(0, mTotalPairs);
+      const leftItems = shuffleArray(roundItems);
+      const rightItems = shuffleArray(roundItems);
+
+      mSelectedLeft = null;
+      mSelectedRight = null;
+      mMatchedCount = 0;
+      mMistakes = 0;
+
+      document.getElementById("matchRemaining").textContent = mTotalPairs;
+      document.getElementById("matchMistakes").textContent = 0;
+      const fb = document.getElementById("matchFeedback");
+      fb.className = "feedback-banner";
+      fb.textContent = "";
+
+      const leftCol = document.getElementById("matchLeftCol");
+      const rightCol = document.getElementById("matchRightCol");
+      leftCol.innerHTML = "";
+      rightCol.innerHTML = "";
+
+      leftItems.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "match-item";
+        btn.dataset.id = item.id;
+        btn.innerHTML = `<span>${item.en}</span><span style="font-size:0.8rem;opacity:0.7;">🔊</span>`;
+        btn.addEventListener("click", () => selectMatch("left", btn, item));
+        leftCol.appendChild(btn);
+      });
+
+      rightItems.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "match-item";
+        btn.dataset.id = item.id;
+        btn.textContent = item.vi;
+        btn.addEventListener("click", () => selectMatch("right", btn, item));
+        rightCol.appendChild(btn);
+      });
+    }
+
+    function selectMatch(side, btn, item) {
+      if (btn.classList.contains("matched")) return;
+
+      if (side === "left") {
+        speakText(item.speak);
+        document.querySelectorAll("#matchLeftCol .match-item").forEach(el => el.classList.remove("selected"));
+        btn.classList.add("selected");
+        mSelectedLeft = btn;
+      } else {
+        document.querySelectorAll("#matchRightCol .match-item").forEach(el => el.classList.remove("selected"));
+        btn.classList.add("selected");
+        mSelectedRight = btn;
+      }
+
+      if (mSelectedLeft && mSelectedRight) {
+        const leftBtn = mSelectedLeft;
+        const rightBtn = mSelectedRight;
+        mSelectedLeft = null;
+        mSelectedRight = null;
+
+        if (leftBtn.dataset.id === rightBtn.dataset.id) {
+          leftBtn.classList.remove("selected");
+          rightBtn.classList.remove("selected");
+          leftBtn.classList.add("matched");
+          rightBtn.classList.add("matched");
+          leftBtn.disabled = true;
+          rightBtn.disabled = true;
+          mMatchedCount++;
+          bumpStreak(true);
+          document.getElementById("matchRemaining").textContent = mTotalPairs - mMatchedCount;
+
+          if (mMatchedCount === mTotalPairs) {
+            const fb = document.getElementById("matchFeedback");
+            fb.className = "feedback-banner ok";
+            fb.textContent = `Hoàn thành vòng ghép ${mTotalPairs} cặp với ${mMistakes} lần chọn nhầm! Nhấn "Vòng mới" để tiếp tục.`;
+          }
+        } else {
+          mMistakes++;
+          bumpStreak(false);
+          document.getElementById("matchMistakes").textContent = mMistakes;
+          leftBtn.classList.remove("selected");
+          rightBtn.classList.remove("selected");
+          leftBtn.classList.add("wrong");
+          rightBtn.classList.add("wrong");
+          setTimeout(() => {
+            leftBtn.classList.remove("wrong");
+            rightBtn.classList.remove("wrong");
+          }, 380);
+        }
+      }
+    }
+
+    document.getElementById("matchNewRoundBtn").addEventListener("click", startMatchingRound);
+    document.getElementById("matchSize").addEventListener("change", startMatchingRound);
+
+    // ---------------- TAB 4: QUIZ & CLOZE ----------------
+    let quizDeck = shuffleArray(ITEMS);
+    let qIdx = 0;
+    let qCorrect = 0;
+    let qTotal = 0;
+    let qAnswered = false;
+
+    function renderQuiz() {
+      qAnswered = false;
+      const mode = document.getElementById("quizMode").value;
+      const item = quizDeck[qIdx];
+      const fb = document.getElementById("quizFeedback");
+      fb.className = "feedback-banner";
+      fb.textContent = "";
+
+      const mcqArea = document.getElementById("quizMcqArea");
+      const clozeArea = document.getElementById("quizClozeArea");
+
+      if (mode === "cloze") {
+        mcqArea.style.display = "none";
+        clozeArea.style.display = "block";
+        document.getElementById("quizLabel").textContent = "Điền từ còn thiếu để hoàn thành cụm";
+        document.getElementById("quizQuestion").textContent = item.cloze.template;
+        document.getElementById("quizSubHint").textContent = `Nghĩa: ${item.vi}`;
+        const inp = document.getElementById("quizClozeInput");
+        inp.value = "";
+        inp.disabled = false;
+        inp.focus();
+      } else {
+        mcqArea.style.display = "grid";
+        clozeArea.style.display = "none";
+        mcqArea.innerHTML = "";
+
+        const distractors = shuffleArray(ITEMS.filter(x => x.id !== item.id)).slice(0, 3);
+        const options = shuffleArray([item, ...distractors]);
+
+        if (mode === "mcq-vi") {
+          document.getElementById("quizLabel").textContent = "Chọn nghĩa tiếng Việt / liên tưởng đúng";
+          document.getElementById("quizQuestion").textContent = item.en;
+          document.getElementById("quizSubHint").textContent = `Nhóm: ${CATEGORY_LABELS[item.category].text}`;
+          options.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "quiz-opt";
+            btn.textContent = opt.vi;
+            btn.addEventListener("click", () => handleMcqAnswer(btn, opt.id === item.id, item));
+            mcqArea.appendChild(btn);
+          });
+        } else {
+          document.getElementById("quizLabel").textContent = "Chọn cụm tiếng Anh tương ứng";
+          document.getElementById("quizQuestion").textContent = item.vi;
+          document.getElementById("quizSubHint").textContent = `Nhóm: ${CATEGORY_LABELS[item.category].text}`;
+          options.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "quiz-opt";
+            btn.textContent = opt.en;
+            btn.addEventListener("click", () => handleMcqAnswer(btn, opt.id === item.id, item));
+            mcqArea.appendChild(btn);
+          });
+        }
+      }
+    }
+
+    function handleMcqAnswer(clickedBtn, isCorrect, item) {
+      if (qAnswered) return;
+      qAnswered = true;
+      qTotal++;
+      const fb = document.getElementById("quizFeedback");
+      const mode = document.getElementById("quizMode").value;
+      const correctText = mode === "mcq-vi" ? item.vi : item.en;
+
+      document.querySelectorAll("#quizMcqArea .quiz-opt").forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correctText) btn.classList.add("correct");
+      });
+
+      if (isCorrect) {
+        qCorrect++;
+        bumpStreak(true);
+        fb.className = "feedback-banner ok";
+        fb.textContent = `Chính xác! ${item.en} — ${item.note}`;
+        speakText(item.speak);
+      } else {
+        clickedBtn.classList.add("wrong");
+        bumpStreak(false);
+        fb.className = "feedback-banner err";
+        fb.textContent = `Chưa đúng. Đáp án: "${correctText}". (${item.note})`;
+      }
+      document.getElementById("quizScore").textContent = `${qCorrect}/${qTotal}`;
+    }
+
+    function submitCloze() {
+      if (qAnswered) return;
+      const item = quizDeck[qIdx];
+      const inp = document.getElementById("quizClozeInput");
+      const val = inp.value.trim().toLowerCase();
+      if (!val) return;
+
+      qAnswered = true;
+      qTotal++;
+      inp.disabled = true;
+      const fb = document.getElementById("quizFeedback");
+      const expected = item.cloze.answer.toLowerCase();
+
+      if (val === expected) {
+        qCorrect++;
+        bumpStreak(true);
+        fb.className = "feedback-banner ok";
+        fb.textContent = `Chính xác! "${item.en}" — ${item.note}`;
+        speakText(item.speak);
+      } else {
+        bumpStreak(false);
+        fb.className = "feedback-banner err";
+        fb.textContent = `Chưa đúng. Từ cần điền: "${item.cloze.answer}" (${item.en})`;
+      }
+      document.getElementById("quizScore").textContent = `${qCorrect}/${qTotal}`;
+    }
+
+    document.getElementById("quizClozeSubmit").addEventListener("click", submitCloze);
+    document.getElementById("quizClozeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submitCloze();
+    });
+
+    document.getElementById("quizClozeReveal").addEventListener("click", () => {
+      const item = quizDeck[qIdx];
+      const fb = document.getElementById("quizFeedback");
+      fb.className = "feedback-banner err";
+      fb.textContent = `Đáp án: "${item.cloze.answer}" → ${item.en} (${item.vi})`;
+      qAnswered = true;
+      document.getElementById("quizClozeInput").disabled = true;
+    });
+
+    document.getElementById("quizNextBtn").addEventListener("click", () => {
+      qIdx++;
+      if (qIdx >= quizDeck.length) {
+        quizDeck = shuffleArray(ITEMS);
+        qIdx = 0;
+      }
+      renderQuiz();
+    });
+
+    document.getElementById("quizMode").addEventListener("change", renderQuiz);
+
+    // ---------------- TAB 5: GLOSSARY ----------------
+    let hideEn = false;
+    let hideVi = false;
+
+    function renderGlossary() {
+      const query = document.getElementById("glossarySearch").value.trim().toLowerCase();
+      const cat = document.getElementById("glossaryFilter").value;
+      const tbody = document.getElementById("glossaryBody");
+      tbody.innerHTML = "";
+
+      const filtered = ITEMS.filter(item => {
+        if (cat !== "all" && item.category !== cat) return false;
+        if (!query) return true;
+        return (
+          item.en.toLowerCase().includes(query) ||
+          item.vi.toLowerCase().includes(query) ||
+          item.note.toLowerCase().includes(query)
+        );
+      });
+
+      filtered.forEach(item => {
+        const tr = document.createElement("tr");
+        const catInfo = CATEGORY_LABELS[item.category];
+        const mastered = state.masteredIds.includes(item.id);
+
+        tr.innerHTML = `
+          <td><strong>${item.id}</strong></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;justify-content:space-between;">
+              <strong class="${hideEn ? "blur-cell" : ""}">${item.en}</strong>
+              <button class="speak-btn" type="button" title="Phát âm">🔊</button>
+            </div>
+          </td>
+          <td class="${hideVi ? "blur-cell" : ""}">${item.vi}</td>
+          <td style="color:var(--text-muted);font-size:0.88rem;">${item.note}</td>
+          <td><span class="badge ${catInfo.cls}">${catInfo.text}</span></td>
+          <td>
+            <button class="btn ${mastered ? "btn-success" : ""}" type="button" style="padding:5px 10px;font-size:0.8rem;">
+              ${mastered ? "✓ Đã thuộc" : "Chưa thuộc"}
+            </button>
+          </td>
+        `;
+
+        const speakBtn = tr.querySelector(".speak-btn");
+        speakBtn.addEventListener("click", () => speakText(item.speak));
+
+        tr.querySelectorAll(".blur-cell").forEach(el => {
+          el.addEventListener("click", () => el.classList.toggle("revealed"));
+        });
+
+        const statusBtn = tr.querySelectorAll("button")[1];
+        statusBtn.addEventListener("click", () => toggleMastered(item.id));
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("glossarySearch").addEventListener("input", renderGlossary);
+    document.getElementById("glossaryFilter").addEventListener("change", renderGlossary);
+
+    document.getElementById("toggleHideEnBtn").addEventListener("click", (e) => {
+      hideEn = !hideEn;
+      e.target.textContent = hideEn ? "Hiện cột Tiếng Anh" : "Ẩn cột Tiếng Anh";
+      renderGlossary();
+    });
+
+    document.getElementById("toggleHideViBtn").addEventListener("click", (e) => {
+      hideVi = !hideVi;
+      e.target.textContent = hideVi ? "Hiện cột Nghĩa Việt" : "Ẩn cột Nghĩa Việt";
+      renderGlossary();
+    });
+
+    // ---------------- INIT ----------------
+    updateHeaderStats();
+    renderFlashcard();
+    setupBuilderRound();
+    startMatchingRound();
+    renderQuiz();
+    renderGlossary();
+  </script>
+</body>
+</html>
